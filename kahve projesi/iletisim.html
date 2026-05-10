@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>İletişim | Aura Coffee</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">AURA <span>COFFEE</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Anasayfa</a></li>
+            <li><a href="menu.html">Menü</a></li>
+            <li><a href="hakkimizda.html">Hakkımızda</a></li>
+            <li><a href="iletisim.html" class="active">İletişim</a></li>
+        </ul>
+    </nav>
+
+    <section class="container">
+        <h2 class="section-title">Bize Yazın</h2>
+        
+        <div class="contact-box">
+            <form class="booking-form">
+                <div class="form-row">
+                    <input type="text" placeholder="Tam Adınız" required>
+                    <input type="email" placeholder="E-posta Adresiniz" required>
+                </div>
+
+                <input type="tel" placeholder="Telefon Numaranız (05xx...)" pattern="[0-9]{11}">
+
+                <select name="subject" class="form-select" required>
+                    <option value="" disabled selected>İletişim Sebebi Seçiniz</option>
+                    <option value="rezervasyon">Masa Rezervasyonu</option>
+                    <option value="etkinlik">Özel Etkinlik / Workshop</option>
+                    <option value="oneri">Öneri ve Geri Bildirim</option>
+                    <option value="is_basvurusu">İş Başvurusu (Barista)</option>
+                </select>
+
+                <textarea rows="5" placeholder="Mesajınızı detaylıca yazabilirsiniz..."></textarea>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="kvkk" required>
+                    <label for="kvkk">Kişisel verilerimin işlenmesini onaylıyorum.</label>
+                </div>
+
+                <button type="submit" class="btn">Mesajı Gönder</button>
+            </form>
+            <p id="success-message" style="display: none; color: #27ae60; font-weight: bold; margin-top: 15px; text-align: center;">
+                ✔ Mesajınız başarıyla gönderildi! Sizinle en kısa sürede iletişime geçeceğiz.
+            </p>
+        </div>
+    </section>
+    <script>
+    const form = document.querySelector('.booking-form');
+    const successMessage = document.getElementById('success-message');
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault(); // Sayfanın yenilenmesini engeller
+        
+        form.style.display = 'none'; // Formu gizler
+        successMessage.style.display = 'block'; // Mesajı gösterir
+    });
+    </script>
+
+</body>
+</html>
